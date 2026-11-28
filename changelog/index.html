@@ -32,7 +32,7 @@
   "@graph": [
     {
       "@type": "WebPage",
-      "dateModified": "2026-09-19",
+      "dateModified": "2026-11-29",
       "name": "Changelog",
       "url": "https://816800.xyz/changelog/",
       "description": "Every meaningful change to 816800.xyz, dated and described: new tools, content overhauls, fixes and measurement work. Proof this site is actively maintained."
@@ -118,11 +118,24 @@
   <main id="main" class="site-main">
     <div class="container legal">
       <h1 data-zh="更新日志" data-en="Changelog">Changelog</h1>
-      <p class="updated"><span data-zh="最后更新：" data-en="Last updated: ">Last updated: </span><time datetime="2026-09-19" data-zh="2026 年 9 月 19 日" data-en="September 19, 2026">September 19, 2026</time></p>
+      <p class="updated"><span data-zh="最后更新：" data-en="Last updated: ">Last updated: </span><time datetime="2026-11-29" data-zh="2026 年 11 月 29 日" data-en="November 29, 2026">November 29, 2026</time></p>
 
       <article class="i18n-block lang-en">
         <div class="en">
           <p>This site is maintained by hand, a few hours a week. This page records every change that affects what you see or what the tools do — new tools, rewritten guides, fixes, and measurement work. Newest first. There is no automation behind these entries; each one maps to a real editing session.</p>
+
+          <h2>October 30, 2026</h2>
+          <ul>
+            <li><strong>Cloudflare Web Analytics added.</strong> Every page now carries the Cloudflare Web Analytics beacon, a cookieless measurement that loads regardless of the cookie-consent choice. The <a href="/privacy/">privacy policy</a> was updated to describe this precisely: Google Analytics 4 still loads only after you accept, while Cloudflare Web Analytics measures aggregate usage without cookies.</li>
+            <li><strong>M3U8 playback troubleshooting expanded.</strong> The <a href="/blog/m3u8-playback-failed/">playback troubleshooting guide</a> gained a CORS failure taxonomy and platform-specific configurations.</li>
+            <li><strong>robots.txt opened to AI retrieval.</strong> AI assistants may now retrieve and cite site content with attribution; use as training data remains blocked, and Baiduspider access was restored.</li>
+          </ul>
+
+          <h2>September 30 – October 1, 2026</h2>
+          <ul>
+            <li><strong>Site refocused on streaming.</strong> The text-tool pages were set to noindex, so search results focus on the M3U8/HLS player and streaming guides; the tools themselves stay reachable from <a href="/tools/">/tools/</a>.</li>
+            <li><strong>AI discovery files refocused.</strong> <code>llms.txt</code>, <code>llms-full.txt</code> and the AI Discovery Files set were rewritten around streaming, and the repository gained a README and MIT license.</li>
+          </ul>
 
           <h2>September 19, 2026</h2>
           <ul>
@@ -195,7 +208,7 @@
 
         <div class="zh">
           <p>本页记录站点的全部实质性更新：新工具上线、内容重写、问题修复与实测工作，按时间倒序排列，每条对应一次真实的编辑提交。</p>
-          <p>近期要点：2026-09-19 全站 30 页补上更新时间与结构化数据修订日期、六个页面直接引用 RFC 8216 等权威规范、发布「内容测试与编辑准则」并加固响应头、AI Discovery Files 十项文件补齐并通过 AI Visibility 目录 Complete 认证；2026-09-17 发布公开测试流真机实测数据与播放器真实截图、移除首页未上线工具占位卡、新增免责声明页与 Cookie 同意机制；2026-09-15 接入 llms.txt v2 与 AI Discovery Files；2026-09-10 全站内容厚度翻倍。完整明细见英文版。</p>
+          <p>近期要点：2026-10-30 全站加 Cloudflare Web Analytics（无 Cookie）并同步更新隐私政策、M3U8 播放故障排查指南扩写 CORS 失败分类与平台配置、robots.txt 允许 AI 检索引用（训练仍禁）；2026-09-30 至 10-01 文本工具页改为 noindex、聚焦流媒体，AI Discovery 文件按流媒体重整并补 README 与 MIT 协议；2026-09-19 全站 30 页补上更新时间与结构化数据修订日期、六个页面直接引用 RFC 8216 等权威规范、发布「内容测试与编辑准则」并加固响应头、AI Discovery Files 十项文件补齐并通过 AI Visibility 目录 Complete 认证；2026-09-17 发布公开测试流真机实测数据与播放器真实截图、移除首页未上线工具占位卡、新增免责声明页与 Cookie 同意机制；2026-09-15 接入 llms.txt v2 与 AI Discovery Files；2026-09-10 全站内容厚度翻倍。完整明细见英文版。</p>
         </div>
       </article>
     </div>
