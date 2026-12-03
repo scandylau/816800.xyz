@@ -26,7 +26,7 @@ things are.
 
 ## Streaming guides
 
-- [M3U8 playback failed: troubleshooting](https://816800.xyz/blog/m3u8-playback-failed/): HTTP status codes mapped to causes, hls.js error details with recovery actions, an eight-step checklist, and CORS configuration for Nginx, Apache and object storage such as R2 or S3.
+- [M3U8 playback failed: troubleshooting](https://816800.xyz/blog/m3u8-playback-failed/): HTTP status codes mapped to causes, hls.js error details with recovery actions, an eight-step checklist, and CORS configuration for Nginx, Apache and object storage such as R2 or S3. Also a six-case CORS failure taxonomy keyed to console messages, and copy-paste configs for Cloudflare, CloudFront, Express, Vercel and Netlify.
 - [What is HLS?](https://816800.xyz/blog/what-is-hls/): how HTTP Live Streaming works, a line-by-line walkthrough of a real `.m3u8` file, an HLS tag reference, common misconceptions and a platform support matrix.
 - [HLS live vs VOD](https://816800.xyz/blog/hls-live-vod/): VOD, Live and EVENT playlist types compared; where end-to-end latency comes from and the arithmetic behind six-second segments; LL-HLS.
 - [M3U8 vs MP4](https://816800.xyz/blog/m3u8-vs-mp4/): an eight-dimension comparison, bandwidth cost at each rung, and ffmpeg commands for converting in both directions.

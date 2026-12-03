@@ -7,7 +7,7 @@
 > substance — parameters, error codes, bitrate ladders, comparisons.
 >
 > - Everything runs client-side. No uploads, no accounts, no tracking.
-> - Content last generated: 2026-10-01
+> - Content last generated: 2026-12-04
 > - Canonical: https://816800.xyz/
 >
 > Text utilities that used to sit alongside these tools are still reachable on
@@ -234,7 +234,7 @@ No hard limit, but a VOD manifest with tens of thousands of entries takes notice
 
 > Source: https://816800.xyz/blog/m3u8-playback-failed/
 
-Last updated: September 19, 2026
+Last updated: October 30, 2026
 2026-08-19 · 6 min read
 ### 1. Symptom: black screen, endless spinner, console errors
 When you open a `.m3u8` URL in a web page or your own player, the usual result is a black screen or a stuck loader, while the DevTools console throws `Cross-Origin Request Blocked`, `net::ERR_FAILED` or `404 / 403`. Behind these symptoms, there are really only two families of causes.
@@ -320,6 +320,53 @@ For object storage such as Cloudflare R2 or AWS S3, the same thing is a CORS pol
 }]
 ```
 Two details people miss: the `Range` header must be allowed, because players request byte ranges, and `Content-Length` must be exposed, because MSE needs it to manage the buffer.
+Verify it the way a browser sees it, not the way curl sees it. A server that only emits the header when an `Origin` is present will look perfectly healthy to a bare `curl -I`:
+```
+curl -sI -H "Origin: https://example.com" https://cdn.example.com/live/index.m3u8 \
+  | grep -i "access-control"
+```
+No output means no CORS headers, whatever the status line says.
+### 11. Six ways a CORS failure actually happens
+All six produce the same black screen. They need different fixes, so read the console message before touching anything.
+| Console message | What is wrong | Fix |
+| --- | --- | --- |
+| No `'Access-Control-Allow-Origin'` header is present on the requested resource | No CORS header at all. By far the most common case. | Add the header to the manifest *and* every segment. |
+| The `'Access-Control-Allow-Origin'` header contains multiple values, but only one is allowed | Two layers both add it — CDN and origin, or two `add_header` lines. | Remove one. Never let both echo. |
+| The value of the `'Access-Control-Allow-Origin'` header must not be the wildcard `'*'` when the request's credentials mode is `'include'` | The player sends cookies; the server answers `*`. A wildcard is illegal with credentials. | Echo the exact `Origin` back and add `Access-Control-Allow-Credentials: true`. |
+| Response to preflight request doesn't pass access control check | `OPTIONS` returns 404 or 405, or omits `Allow-Methods`. Fires when the player sends custom headers. | Answer `OPTIONS` with 204 plus `Allow-Methods` and `Allow-Headers`. |
+| Mixed Content: the page was loaded over HTTPS, but requested an insecure resource | The manifest URL is `http://`. Not a CORS problem at all, but it looks like one. | Serve over HTTPS, or proxy the stream through your own origin. |
+| blocked by CORS policy: permission denied for private network access | A public page calling a `192.168.x.x` or `10.x.x.x` stream. | Add `Access-Control-Allow-Private-Network: true`, or open the page from inside the same network. |
+### 12. Configs for the four hosts people actually deploy on
+#### Cloudflare, when you cannot touch the origin
+Rules → Transform Rules → Modify Response Header → Set static, adding `Access-Control-Allow-Origin: *`, filtered on `ends_with(http.request.uri.path, ".m3u8")`. Duplicate the rule for `.ts` and `.m4s`. One exception: an R2 bucket ignores Transform Rules and uses its own CORS policy in the bucket settings.
+#### AWS CloudFront
+CloudFront drops headers it was not told to forward. Attach a response headers policy that sets `Access-Control-Allow-Origin`, and make sure the origin request policy forwards `Origin` — otherwise the origin cannot echo it. If the header appears twice in the browser, the origin and the policy are both adding it; drop one.
+#### Express
+```
+app.use((req, res, next) => {
+  res.set("Access-Control-Allow-Origin", "*");
+  res.set("Access-Control-Expose-Headers", "Content-Length, Content-Range");
+  if (req.method === "OPTIONS") return res.sendStatus(204);
+  next();
+});
+```
+#### Vercel
+```
+{
+  "headers": [{
+    "source": "/(.*).(m3u8|ts|m4s)",
+    "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }]
+  }]
+}
+```
+#### Netlify
+```
+[[headers]]
+  for = "/*.m3u8"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+```
+One warning that saves an afternoon: **covering the manifest is not enough.** The player fetches the manifest, then requests every segment as a separate cross-origin request. If only the manifest carries the header, playback starts and dies two or three seconds in — which reads as a buffering bug, not a CORS bug. Apply the rule to `.m3u8`, `.ts`, `.m4s`, and `.mp4` alike.
 ### Frequently asked questions
 #### curl fetches the stream fine, but the browser fails. Why?
 curl ignores the same-origin policy, sends no Referer by default, and often skips certificate validation. The browser enforces all three. When curl works and the browser does not, suspect CORS first, then Referer checks, then mixed content.

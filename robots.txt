@@ -5,10 +5,14 @@
 #   AI retrieval & citation .. allowed (answers may quote this site with attribution)
 #   AI training / fine-tuning  not allowed
 #
-# NOTE: Cloudflare's "Block AI bots" managed robots.txt used to be injected
-# ahead of this file and denied every listed crawler — including search bots
-# such as Baiduspider — which contradicted /robots-ai.txt. That toggle must
-# stay OFF, otherwise this file is silently overridden at the edge.
+# NOTE: Cloudflare used to inject a managed robots.txt through a "Block AI
+# bots" toggle, which denied every listed crawler — including search bots
+# such as Baiduspider — and contradicted /robots-ai.txt. That toggle no
+# longer exists (verified 2026-11-30); its replacement is the "AI crawlers
+# and agents access policy" under AI Crawl Control: search crawlers allowed,
+# training crawlers blocked, agents blocked on pages with ads. If that policy
+# ever blocks a search crawler, this file is silently overridden at the edge,
+# so re-check it whenever the Cloudflare AI settings change.
 
 # ---------------------------------------------------------------- search
 User-agent: *
